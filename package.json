@@ -1,0 +1,21 @@
+{
+  "name": "zoxon-configs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "lint": "eslint .",
+    "lint:css": "stylelint --allow-empty-input \"**/*.{css,vue}\"",
+    "verify": "pnpm lint && pnpm lint:css && pnpm test"
+  },
+  "devDependencies": {
+    "@zoxon/eslint-config": "workspace:*",
+    "@zoxon/stylelint-config": "workspace:*",
+    "eslint": "^10.16.0",
+    "stylelint": "^18.2.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@zoxon/stylelint-config",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test test/lint.test.js test/order.test.js"
+  },
+  "devDependencies": {
+    "stylelint": "^18.2.0",
+    "prettier": "^3.9.10"
+  },
+  "dependencies": {
+    "postcss-html": "^2.0.1",
+    "stylelint-config-astro": "^2.0.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-order": "^9.0.0"
+  },
+  "peerDependencies": {
+    "stylelint": "^18.0.0"
+  },
+  "description": "A Stylelint config for CSS, Astro and Vue 3 files",
+  "type": "module"
+}
