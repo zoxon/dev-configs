@@ -1,11 +1,12 @@
-# zoxon-configs
+# dev-configs
 
-Shared lint configs for my projects. One repository, two packages. They are not published to npm.
+Shared lint configs for my projects. One repository, three packages. They are not published to npm.
 
 | Package | Folder | For |
 | --- | --- | --- |
 | `@zoxon/eslint-config` | `packages/eslint-config` | ESLint 10 flat config: TypeScript, Vue 3, Astro. Based on antfu/eslint-config. |
 | `@zoxon/stylelint-config` | `packages/stylelint-config` | Stylelint 18 config: CSS, Vue 3, Astro. |
+| `@zoxon/postcss-config` | `packages/postcss-config` | PostCSS config: import, nesting, mixins, sorted media queries, autoprefixer. CommonJS. |
 
 ## Use in a project
 
@@ -14,8 +15,9 @@ Install from Git. Pin a tag or a commit.
 ```json
 {
   "devDependencies": {
-    "@zoxon/eslint-config": "github:zoxon/zoxon-configs#v1.0.0&path:packages/eslint-config",
-    "@zoxon/stylelint-config": "github:zoxon/zoxon-configs#v1.0.0&path:packages/stylelint-config"
+    "@zoxon/eslint-config": "github:zoxon/dev-configs#v1.0.0&path:packages/eslint-config",
+    "@zoxon/stylelint-config": "github:zoxon/dev-configs#v1.0.0&path:packages/stylelint-config",
+    "@zoxon/postcss-config": "github:zoxon/dev-configs#v1.0.0&path:packages/postcss-config"
   }
 }
 ```
@@ -39,13 +41,22 @@ export default {
 }
 ```
 
+`postcss.config.cjs`:
+
+```js
+const path = require('node:path')
+const getConfig = require('@zoxon/postcss-config')
+
+module.exports = getConfig({ mixinsDir: path.join(__dirname, 'src/assets/stylesheets/mixins') })
+```
+
 Put only what is specific to the project below the shared config. Do not copy rules from here.
 
 ## Work on the configs
 
 ```bash
 pnpm install
-pnpm verify   # eslint, stylelint and the tests of both packages
+pnpm verify   # eslint, stylelint and the tests of the three packages
 ```
 
 Each package has a `CLAUDE.md` with its rules of work. A change of a rule needs a test in the same commit.

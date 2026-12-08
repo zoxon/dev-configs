@@ -1,0 +1,26 @@
+{
+  "name": "@zoxon/postcss-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shareable postcss configuration",
+  "main": "src/index.js",
+  "exports": {
+    ".": {
+      "require": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/index.test.js"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.23",
+    "postcss-import": "^16.1.1",
+    "postcss-mixins": "^12.1.2",
+    "postcss-nested": "^7.0.2",
+    "postcss-reporter": "^7.1.0",
+    "postcss-sort-media-queries": "^5.2.0"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.6"
+  }
+}
