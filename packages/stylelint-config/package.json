@@ -1,17 +1,39 @@
 {
   "name": "@zoxon/stylelint-config",
   "version": "1.0.0",
-  "private": true,
+  "description": "A Stylelint config for CSS, Astro and Vue 3 files",
+  "license": "MIT",
+  "author": "Konstantin Velichko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoxon/dev-configs.git",
+    "directory": "packages/stylelint-config"
+  },
+  "homepage": "https://github.com/zoxon/dev-configs/tree/main/packages/stylelint-config#readme",
+  "bugs": {
+    "url": "https://github.com/zoxon/dev-configs/issues"
+  },
+  "keywords": [
+    "stylelint",
+    "stylelint-config",
+    "css",
+    "vue",
+    "astro"
+  ],
+  "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js"
   },
+  "files": [
+    "index.js",
+    "order-config.js"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "node --test test/lint.test.js test/order.test.js"
-  },
-  "devDependencies": {
-    "stylelint": "^18.2.0",
-    "prettier": "^3.9.10"
   },
   "dependencies": {
     "postcss-html": "^2.0.1",
@@ -22,6 +44,11 @@
   "peerDependencies": {
     "stylelint": "^18.0.0"
   },
-  "description": "A Stylelint config for CSS, Astro and Vue 3 files",
-  "type": "module"
+  "devDependencies": {
+    "stylelint": "^18.2.0",
+    "prettier": "^3.9.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

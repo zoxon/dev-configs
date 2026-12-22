@@ -10,6 +10,7 @@
     "test": "pnpm -r --if-present test",
     "lint": "eslint .",
     "lint:css": "stylelint --allow-empty-input \"**/*.{css,vue}\"",
+    "fix": "eslint . --fix && stylelint --allow-empty-input --fix \"**/*.{css,vue}\"",
     "verify": "pnpm lint && pnpm lint:css && pnpm test"
   },
   "devDependencies": {

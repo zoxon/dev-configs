@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Package
 
-`@zoxon/stylelint-config` — a Stylelint config for CSS, Astro and Vue 3. ESM (`"type": "module"`). A project uses it with `extends: ['@zoxon/stylelint-config']`. It is tested in this monorepo first and moves to its own repository later.
+`@zoxon/stylelint-config` — a Stylelint config for CSS, Astro and Vue 3. ESM (`"type": "module"`). A project uses it with `extends: ['@zoxon/stylelint-config']`. It is published from this monorepo (see the root `CLAUDE.md`).
 
 ## Structure
 
@@ -21,9 +21,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Run from repo root: `pnpm lint:all:stylelint`. It auto-fixes `**/*.{vue,css,astro}`.
+`pnpm lint:css` from the repo root checks `**/*.{css,vue}` (no auto-fix). `pnpm --filter @zoxon/stylelint-config test` runs the tests (`node --test`, fixtures in `test/fixtures`).
 
 ## Gotchas
 
-- Stylelint and its plugins are in this package's `devDependencies`. Add new plugins here, not in the root.
+- The plugins (`postcss-html`, `stylelint-config-standard`, `stylelint-config-astro`, `stylelint-order`) are `dependencies`: a project that uses the config does not install them. `stylelint` is a peer. Add a new plugin here, not in the root.
 - The package is ESM: use `import` and `export default`, with the `.js` extension in imports.

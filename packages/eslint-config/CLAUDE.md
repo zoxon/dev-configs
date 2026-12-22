@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Package
 
-`@zoxon/eslint-config` — a flat ESLint v9 config for TypeScript, Astro and Vue 3 projects, based on `antfu/eslint-config`. ESM (`"type": "module"`). It is tested in this monorepo first and moves to its own repository later. A project spreads the default export (the array) and appends its own ignores, or calls `defineConfig({ vue, astro, tests, jsonc, formatters })`.
+`@zoxon/eslint-config` — a flat ESLint v10 config for TypeScript, Astro and Vue 3 projects, based on `antfu/eslint-config`. ESM (`"type": "module"`). It is published from this monorepo (see the root `CLAUDE.md`). A project spreads the default export (the array) and appends its own ignores, or calls `defineConfig({ vue, astro, tests, jsonc, formatters })`.
 
 ## Structure
 
@@ -17,14 +17,14 @@ Each config object needs a unique `name` (e.g. `disables/scripts`).
 ## Commands
 
 ```bash
-pnpm --filter @zoxon/eslint-config test        # node --test test/lint.test.js (fixtures in test/fixtures)
-pnpm --filter @zoxon/eslint-config test:lint   # eslint . && prettier --check .
+pnpm --filter @zoxon/eslint-config test        # node --test, the three files in test/ (fixtures in test/fixtures)
+pnpm --filter @zoxon/eslint-config test:lint   # eslint . (formatting is done by the config itself, never by a standalone Prettier run)
 pnpm --filter @zoxon/eslint-config inspect     # eslint --inspect-config
 ```
 
 `tests` takes `{ runner: 'vitest' | 'node', vitest: ['packages/app/'] }`. Runner `node` (tests on `node:test`) turns the Vitest rules off for all test files except the folders in `vitest`. Default runner is `vitest`.
 
-Rule changes affect the whole site: run `pnpm lint` from the repo root afterwards.
+Rule changes affect every project that uses the config: run `pnpm lint` from the repo root afterwards.
 
 ## Gotchas
 

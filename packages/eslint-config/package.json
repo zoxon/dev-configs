@@ -1,25 +1,44 @@
 {
   "name": "@zoxon/eslint-config",
   "version": "1.0.0",
-  "private": true,
+  "description": "A flat ESLint config for TypeScript, Astro and Vue 3 projects, based on antfu/eslint-config",
+  "license": "MIT",
+  "author": "Konstantin Velichko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoxon/dev-configs.git",
+    "directory": "packages/eslint-config"
+  },
+  "homepage": "https://github.com/zoxon/dev-configs/tree/main/packages/eslint-config#readme",
+  "bugs": {
+    "url": "https://github.com/zoxon/dev-configs/issues"
+  },
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "eslint-config",
+    "flat-config",
+    "typescript",
+    "vue",
+    "astro"
+  ],
   "type": "module",
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./vue": "./src/configs/vue.js"
   },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "prettier": "prettier --write .",
-    "test:lint": "eslint . && prettier --check .",
+    "test:lint": "eslint .",
     "inspect": "eslint --inspect-config",
     "test": "node --test test/lint.test.js test/order.test.js test/formatters.test.js",
     "review:unicorn": "node scripts/unicorn-review.js"
-  },
-  "devDependencies": {
-    "eslint": "^10.13.0",
-    "typescript": "^6.0.3",
-    "prettier": "^3.9.10",
-    "astro": "^7.4.2"
   },
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
@@ -61,5 +80,13 @@
       "optional": true
     }
   },
-  "description": "A flat ESLint config for TypeScript, Astro and Vue 3 projects, based on antfu/eslint-config"
+  "devDependencies": {
+    "eslint": "^10.13.0",
+    "typescript": "^6.0.3",
+    "prettier": "^3.9.10",
+    "astro": "^7.4.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

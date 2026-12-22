@@ -1,6 +1,6 @@
 # dev-configs
 
-Shared lint configs for my projects. One repository, three packages. They are not published to npm.
+Shared lint configs for my projects. One repository, three packages. The ESLint and Stylelint packages are ready for npm (public, MIT) and are not published yet. The PostCSS package stays private.
 
 | Package | Folder | For |
 | --- | --- | --- |
@@ -10,7 +10,9 @@ Shared lint configs for my projects. One repository, three packages. They are no
 
 ## Use in a project
 
-Install from Git. Pin a tag or a commit.
+After the first release, install from npm: `pnpm add -D @zoxon/eslint-config @zoxon/stylelint-config`.
+
+Until then, install from Git. Pin a tag or a commit. The repository is private, so the machine needs access to it.
 
 ```json
 {
@@ -57,6 +59,7 @@ Put only what is specific to the project below the shared config. Do not copy ru
 ```bash
 pnpm install
 pnpm verify   # eslint, stylelint and the tests of the three packages
+pnpm fix      # eslint --fix and stylelint --fix
 ```
 
 Each package has a `CLAUDE.md` with its rules of work. A change of a rule needs a test in the same commit.
