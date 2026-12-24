@@ -43,6 +43,8 @@ export default {
 }
 ```
 
+A project with Tailwind 4 extends `@zoxon/stylelint-config/tailwind` instead.
+
 `postcss.config.cjs`:
 
 ```js

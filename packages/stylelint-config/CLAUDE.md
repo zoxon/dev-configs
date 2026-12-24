@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `index.js` — extends `stylelint-config-standard` + `stylelint-config-astro`, loads `stylelint-order`, overrides rules.
 - `overrides` for `*.vue`: `postcss-html` reads the styles; `:deep`, `:global`, `:slotted` and `v-bind()` are known.
+- `tailwind.js` — the `@zoxon/stylelint-config/tailwind` export. It extends `index.js` and adds the Tailwind 4 syntax.
 - `order-config.js` — grouped property order (Special, Positioning, ...) with `emptyLineBefore` per group. Used by `order/properties-order`; alphabetical order is disabled.
 
 ## Rules worth knowing

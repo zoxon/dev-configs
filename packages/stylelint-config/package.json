@@ -23,17 +23,19 @@
   "type": "module",
   "main": "index.js",
   "exports": {
-    ".": "./index.js"
+    ".": "./index.js",
+    "./tailwind": "./tailwind.js"
   },
   "files": [
     "index.js",
-    "order-config.js"
+    "order-config.js",
+    "tailwind.js"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test test/lint.test.js test/order.test.js"
+    "test": "node --test test/lint.test.js test/order.test.js test/tailwind.test.js"
   },
   "dependencies": {
     "postcss-html": "^2.0.1",

@@ -42,7 +42,7 @@ Never run `npm publish` or `pnpm publish` unless asked in the same message. A pu
 Before a release:
 
 1. `pnpm verify` passes on Node 24.
-2. `npm pack --dry-run` in each package shows only `src` (or `index.js` and `order-config.js`), `package.json`, `LICENSE`. No `test/`, no `CLAUDE.md`.
+2. `npm pack --dry-run` in each package shows only `src` (or `index.js`, `tailwind.js` and `order-config.js`), `package.json`, `LICENSE`. No `test/`, no `CLAUDE.md`.
 3. The version in `package.json` is raised, and the tag `vX.Y.Z` is made on the release commit.
 4. The release is made by the owner: `npm login`, then `pnpm publish --access public` in the package folder (needs the one-time code).
 
